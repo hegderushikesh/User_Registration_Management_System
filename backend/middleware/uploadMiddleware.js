@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import multer from 'multer';
@@ -6,7 +7,9 @@ import multer from 'multer';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const uploadsDir = path.resolve(__dirname, '../uploads');
+export const uploadsDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'uploads')
+  : path.resolve(__dirname, '../uploads');
 const MAX_FILE_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB
 
 const ALLOWED_MIME_TYPES = new Set([

@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import connectDB from './config/db.js';
 import healthRoutes from './routes/healthRoutes.js';
 import userRoutes from '../routes/userRoutes.js';
 import { notFound, errorHandler } from '../middleware/errorMiddleware.js';
@@ -29,24 +30,35 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(uploadsDir));
 
-// Root route for deployment health checks and API discovery
-app.get('/', (_req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'User Registration Management System API is running',
-    endpoints: {
-      health: '/api/health',
-      users: '/api/users',
-    },
+  // Root routes for deployment health checks and API discovery
+  app.get(['/', '/api'], (_req, res) => {
+    res.status(200).json({
+      success: true,
+      message: 'User Registration Management System API is running',
+      endpoints: {
+        health: '/api/health',
+        users: '/api/users',
+      },
+    });
   });
-});
 
-// API routes
-app.use('/api/health', healthRoutes);
-app.use('/api/users', userRoutes);
+  // API routes
+  app.use('/api/health', healthRoutes);
+  app.use(
+    '/api/users',
+    async (_req, _res, next) => {
+      try {
+        await connectDB();
+        return next();
+      } catch (error) {
+        return next(error);
+      }
+    },
+    userRoutes
+  );
 
-// Error-handling middleware (must be registered after routes)
-app.use(notFound);
-app.use(errorHandler);
+  // Error-handling middleware (must be registered after routes)
+  app.use(notFound);
+  app.use(errorHandler);
 
-export default app;
+  export default app;
