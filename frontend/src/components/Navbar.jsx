@@ -25,7 +25,7 @@ function Navbar() {
             to="/users"
             className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
           >
-            Users
+            Dashboard
           </NavLink>
         </nav>
       </div>

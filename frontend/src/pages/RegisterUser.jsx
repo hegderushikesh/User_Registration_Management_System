@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import PageContainer from '../components/PageContainer';
 import UserForm from '../components/UserForm';
-import apiClient from '../services/apiClient';
+import { createUser, getUserById, updateUser } from '../services/userService';
 
 function RegisterUser() {
   const { id } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const isEditMode = Boolean(id);
   const preloadedUser = location.state?.user || null;
 
@@ -25,9 +26,9 @@ function RegisterUser() {
 
     const fetchUser = async () => {
       try {
-        const response = await apiClient.get(`/users/${id}`);
+        const response = await getUserById(id);
         if (isMounted) {
-          setUserData(response.data.data);
+          setUserData(response.data);
           setLoadError('');
           setFormKey((prev) => prev + 1);
         }
@@ -70,89 +71,90 @@ function RegisterUser() {
 
     try {
       if (isEditMode) {
-        const response = await apiClient.put(`/users/${id}`, formData);
-        setUserData(response.data.data);
-        setFormKey((prev) => prev + 1);
-        setNotification({
-          type: 'success',
-          message: response.data.message || 'User updated successfully.',
-        });
-      } else {
-        const response = await apiClient.post('/users', formData);
-        setFormKey((prev) => prev + 1);
-        setNotification({
-          type: 'success',
-          message: response.data.message || 'User registered successfully.',
-        });
-      }
+          const response = await updateUser(id, formData);
+          navigate('/users', {
+            state: {
+              notification: {
+                type: 'success',
+                message: response.message || 'User updated successfully.',
+        },
+          },
+    });
+  } else {
+  const response = await createUser(formData);
+  setFormKey((prev) => prev + 1);
+  setNotification({
+    type: 'success',
+    message: response.message || 'User registered successfully.',
+  });
+}
     } catch (err) {
-      const mappedErrors = {};
-      if (Array.isArray(err.errors)) {
-        for (const item of err.errors) {
-          if (item.field && item.message && !mappedErrors[item.field]) {
-            mappedErrors[item.field] = item.message;
-          }
-        }
+  const mappedErrors = {};
+  if (Array.isArray(err.errors)) {
+    for (const item of err.errors) {
+      if (item.field && item.message && !mappedErrors[item.field]) {
+        mappedErrors[item.field] = item.message;
       }
-      if (err.status === 409 && !mappedErrors.email) {
-        mappedErrors.email = err.message;
-      }
-
-      setServerFieldErrors(mappedErrors);
-      setNotification({
-        type: 'error',
-        message: err.message || 'Failed to save user. Please check your inputs.',
-      });
-    } finally {
-      setIsSubmitting(false);
     }
+  }
+  if (err.status === 409 && !mappedErrors.email) {
+    mappedErrors.email = err.message;
+  }
+
+  setServerFieldErrors(mappedErrors);
+  setNotification({
+    type: 'error',
+    message: err.message || 'Failed to save user. Please check your inputs.',
+  });
+} finally {
+  setIsSubmitting(false);
+}
   };
 
-  return (
-    <PageContainer
-      title={isEditMode ? 'Edit User' : 'Register New User'}
-      subtitle={
-        isEditMode
-          ? 'Update user profile details. Leave password blank to keep the existing password.'
-          : 'Complete the form below to register a new user account.'
-      }
-    >
-      <div className="card">
-        {notification && (
-          <div
-            className={`notification ${
-              notification.type === 'success' ? 'alert-success' : 'alert-error'
+return (
+  <PageContainer
+    title={isEditMode ? 'Edit User' : 'Register New User'}
+    subtitle={
+      isEditMode
+        ? 'Update user profile details. Leave password blank to keep the existing password.'
+        : 'Complete the form below to register a new user account.'
+    }
+  >
+    <div className="card">
+      {notification && (
+        <div
+          className={`notification ${notification.type === 'success' ? 'alert-success' : 'alert-error'
             }`}
-            role={notification.type === 'success' ? 'status' : 'alert'}
-          >
-            <span>{notification.message}</span>
-          </div>
-        )}
+          role={notification.type === 'success' ? 'status' : 'alert'}
+        >
+          <span>{notification.message}</span>
+        </div>
+      )}
 
-        {loadingUser ? (
-          <p className="muted-text">Loading user details...</p>
-        ) : loadError ? (
-          <div className="alert-error" role="alert">
-            <p style={{ margin: '0 0 0.75rem' }}>{loadError}</p>
-            <Link to="/users" className="btn btn-secondary btn-sm">
-              Back to Users
-            </Link>
-          </div>
-        ) : (
-          <UserForm
-            key={isEditMode ? `${id}-${formKey}` : `create-${formKey}`}
-            initialData={isEditMode ? userData : null}
-            isEditMode={isEditMode}
-            onSubmit={handleSubmit}
-            isSubmitting={isSubmitting}
-            serverFieldErrors={serverFieldErrors}
-            onClearServerFieldError={handleClearServerFieldError}
-            onResetForm={handleResetForm}
-          />
-        )}
-      </div>
-    </PageContainer>
-  );
+      {loadingUser ? (
+        <p className="muted-text">Loading user details...</p>
+      ) : loadError ? (
+        <div className="alert-error" role="alert">
+          <p style={{ margin: '0 0 0.75rem' }}>{loadError}</p>
+          <Link to="/users" className="btn btn-secondary btn-sm">
+            Back to Users
+          </Link>
+        </div>
+      ) : (
+        <UserForm
+          key={isEditMode ? `${id}-${formKey}` : `create-${formKey}`}
+          initialData={isEditMode ? userData : null}
+          isEditMode={isEditMode}
+          onSubmit={handleSubmit}
+          isSubmitting={isSubmitting}
+          serverFieldErrors={serverFieldErrors}
+          onClearServerFieldError={handleClearServerFieldError}
+          onResetForm={handleResetForm}
+        />
+      )}
+    </div>
+  </PageContainer>
+);
 }
 
 export default RegisterUser;

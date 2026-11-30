@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { resolveProfileImageUrl } from '../services/userService';
 import {
   COUNTRY_OPTIONS,
   COUNTRY_STATES,
@@ -7,22 +8,11 @@ import {
 } from '../utils/formOptions';
 import { validateField, validateUserForm } from '../utils/validation';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
-
 const formatDateForInput = (value) => {
   if (!value) return '';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
   return date.toISOString().split('T')[0];
-};
-
-const resolveImageUrl = (picturePath) => {
-  if (!picturePath) return '';
-  if (picturePath.startsWith('http://') || picturePath.startsWith('https://')) {
-    return picturePath;
-  }
-  return `${BACKEND_ORIGIN}${picturePath.startsWith('/') ? '' : '/'}${picturePath}`;
 };
 
 const buildInitialValues = (initialData) => ({
@@ -83,8 +73,8 @@ function UserForm({
 
   const stateOptions = COUNTRY_STATES[values.country] || [];
   const existingImageUrl = !localPreviewUrl
-    ? resolveImageUrl(initialData?.profilePicture)
-    : '';
+      ? resolveProfileImageUrl(initialData?.profilePicture)
+      : '';
   const previewSrc = localPreviewUrl || existingImageUrl;
 
   const updateFieldError = (fieldName, nextValues) => {
@@ -500,9 +490,8 @@ function UserForm({
               name="profilePicture"
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
-              className={`form-control file-input ${
-                mergedErrors.profilePicture ? 'has-error' : ''
-              }`}
+              className={`form-control file-input ${mergedErrors.profilePicture ? 'has-error' : ''
+                }`}
               onChange={handleFileChange}
               aria-invalid={Boolean(mergedErrors.profilePicture)}
               aria-describedby={
