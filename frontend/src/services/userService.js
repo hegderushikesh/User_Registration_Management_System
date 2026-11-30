@@ -1,7 +1,6 @@
-import apiClient from './apiClient';
+import apiClient, { API_URL } from './apiClient';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
+const BACKEND_ORIGIN = API_URL.replace(/\/api\/?$/, '');
 
 export const resolveProfileImageUrl = (picturePath) => {
   if (!picturePath) return '';

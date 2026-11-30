@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import RegisterUser from './pages/RegisterUser';
+import UserDetailsPage from './pages/UserDetailsPage';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Route path="/register" element={<RegisterUser />} />
             <Route path="/users" element={<Dashboard />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/users/:id" element={<UserDetailsPage />} />
             <Route path="/users/:id/edit" element={<RegisterUser />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
