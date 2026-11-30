@@ -883,6 +883,55 @@ textarea.form-control {
   grid-column: 1 / -1;
 }
 
+/* Home Workspace Overview */
+.home-workflows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-color);
+}
+
+.home-workflow-item {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.home-workflow-item+.home-workflow-item {
+  border-left: 1px solid var(--border-color);
+}
+
+.home-workflow-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.home-workflow-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.home-workflow-link {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.home-workflow-link:hover {
+  text-decoration: underline;
+}
+
+.home-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 900px) {
   .users-table thead {
@@ -963,40 +1012,50 @@ textarea.form-control {
   }
 
   .form-grid,
-  .details-grid {
-    grid-template-columns: 1fr;
-  }
+    .details-grid,
+    .home-workflows {
+      grid-template-columns: 1fr;
+    }
 
-  .meta-table th,
-  .meta-table td {
-    display: block;
-    width: 100%;
-    padding: 0.5rem 1rem;
-  }
+    .home-workflow-item {
+      padding: 1.15rem 1rem;
+    }
 
-  .meta-table th {
-    border-bottom: none;
-    padding-bottom: 0.15rem;
-  }
+    .home-workflow-item+.home-workflow-item {
+      border-left: none;
+      border-top: 1px solid var(--border-color);
+    }
 
-  .upload-row,
-  .panel-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
+    .meta-table th,
+    .meta-table td {
+      display: block;
+      width: 100%;
+      padding: 0.5rem 1rem;
+    }
 
-  .search-input-wrap,
-  .status-filter-wrap {
-    max-width: none;
-    width: 100%;
-  }
+    .meta-table th {
+      border-bottom: none;
+      padding-bottom: 0.15rem;
+    }
 
-  .form-actions {
-    flex-direction: column-reverse;
-    padding: 1rem;
-  }
+    .upload-row,
+    .panel-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
 
-  .form-actions .btn {
-    width: 100%;
+    .search-input-wrap,
+    .status-filter-wrap {
+      max-width: none;
+      width: 100%;
+    }
+
+    .form-actions {
+      flex-direction: column-reverse;
+      padding: 1rem;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+    }
   }
-}
