@@ -29,6 +29,18 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(uploadsDir));
 
+// Root route for deployment health checks and API discovery
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'User Registration Management System API is running',
+    endpoints: {
+      health: '/api/health',
+      users: '/api/users',
+    },
+  });
+});
+
 // API routes
 app.use('/api/health', healthRoutes);
 app.use('/api/users', userRoutes);
