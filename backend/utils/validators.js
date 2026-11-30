@@ -4,6 +4,14 @@ const MOBILE_REGEX = /^\+?[0-9]{7,15}$/;
 const ALLOWED_GENDERS = ['Male', 'Female', 'Other', 'Prefer not to say'];
 const ALLOWED_STATUSES = ['Active', 'Inactive'];
 
+const getTodayIsoDate = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 /**
  * Normalizes hobbies input coming from either JSON bodies or multipart/form-data.
  */
@@ -112,9 +120,9 @@ const buildUserValidationRules = (isUpdate = false) => {
     )
       .isISO8601()
       .withMessage('Date of birth must be a valid ISO-8601 date')
-      .toDate()
-      .custom((value) => value < new Date())
-      .withMessage('Date of birth must be in the past'),
+      .custom((value) => String(value).slice(0, 10) < getTodayIsoDate())
+      .withMessage('Date of birth must be in the past')
+      .customSanitizer((value) => new Date(`${String(value).slice(0, 10)}T00:00:00.000Z`)),
 
     wrapRequired(
       body('gender').trim(),
@@ -159,7 +167,14 @@ const buildUserValidationRules = (isUpdate = false) => {
       .optional({ values: 'undefined' })
       .trim()
       .isString()
-      .withMessage('Profile picture must be a valid string path or URL'),
+      .withMessage('Profile picture must be a valid string path or URL')
+      .custom(
+        (value) =>
+          value === '' ||
+          value.startsWith('/uploads/') ||
+          /^https?:\/\/.+/.test(value)
+      )
+      .withMessage('Profile picture must be a valid upload path or HTTP(S) URL'),
 
     ...(isUpdate
       ? [

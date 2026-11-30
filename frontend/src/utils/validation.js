@@ -12,13 +12,20 @@ export const ALLOWED_IMAGE_TYPES = [
   'image/gif',
 ];
 
+export const getLocalTodayIso = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 const isValidPastDate = (dateString) => {
-  if (!dateString) return false;
-  const parsed = new Date(dateString);
+  if (!dateString || !/^\d{4}-\d{2}-\d{2}/.test(String(dateString))) return false;
+  const datePart = String(dateString).slice(0, 10);
+  const parsed = new Date(`${datePart}T00:00:00.000Z`);
   if (Number.isNaN(parsed.getTime())) return false;
-  const today = new Date();
-  today.setHours(23, 59, 59, 999);
-  return parsed < new Date() && parsed <= today;
+  return datePart < getLocalTodayIso();
 };
 
 /**

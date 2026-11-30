@@ -44,12 +44,22 @@ function Dashboard() {
   const [togglingUserId, setTogglingUserId] = useState(null);
 
   useEffect(() => {
+    if (location.state?.notification) {
+      window.history.replaceState({}, '');
+    }
+  }, [location.state]);
+
+  useEffect(() => {
+    if (searchTerm === debouncedSearch) return undefined;
+
     const timer = setTimeout(() => {
+      setLoading(true);
+      setPage(1);
       setDebouncedSearch(searchTerm);
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [searchTerm]);
+  }, [searchTerm, debouncedSearch]);
 
   const fetchUsersData = useCallback(async (queryOptions) => {
     try {
@@ -117,19 +127,21 @@ function Dashboard() {
   }, [debouncedSearch, statusFilter, page]);
 
   const handleSearchChange = (value) => {
-    setLoading(true);
     setSearchTerm(value);
-    setPage(1);
   };
 
   const handleStatusFilterChange = (value) => {
+    if (value === statusFilter) return;
     setLoading(true);
     setStatusFilter(value);
     setPage(1);
   };
 
   const handleClearFilters = () => {
-    setLoading(true);
+    if (!searchTerm && !debouncedSearch && !statusFilter && page === 1) return;
+    if (debouncedSearch !== '' || statusFilter !== '' || page !== 1) {
+      setLoading(true);
+    }
     setSearchTerm('');
     setDebouncedSearch('');
     setStatusFilter('');
@@ -137,6 +149,7 @@ function Dashboard() {
   };
 
   const handlePageChange = (nextPage) => {
+    if (nextPage === page) return;
     setLoading(true);
     setPage(nextPage);
   };

@@ -49,7 +49,15 @@ const userSchema = new mongoose.Schema(
       type: Date,
       required: [true, 'Date of birth is required'],
       validate: {
-        validator: (value) => value instanceof Date && value < new Date(),
+        validator: (value) => {
+          if (!(value instanceof Date) || Number.isNaN(value.getTime())) return false;
+          const now = new Date();
+          const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+            2,
+            '0'
+          )}-${String(now.getDate()).padStart(2, '0')}`;
+          return value.toISOString().slice(0, 10) < todayIso;
+        },
         message: 'Date of birth must be in the past',
       },
     },

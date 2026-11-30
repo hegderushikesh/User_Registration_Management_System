@@ -6,7 +6,7 @@ import {
   GENDER_OPTIONS,
   HOBBY_OPTIONS,
 } from '../utils/formOptions';
-import { validateField, validateUserForm } from '../utils/validation';
+import { getLocalTodayIso, validateField, validateUserForm } from '../utils/validation';
 
 const formatDateForInput = (value) => {
   if (!value) return '';
@@ -53,7 +53,7 @@ function UserForm({
   const [values, setValues] = useState(() => buildInitialValues(initialData));
   const [errors, setErrors] = useState({});
   const [localPreviewUrl, setLocalPreviewUrl] = useState('');
-  const [todayIso] = useState(() => new Date().toISOString().split('T')[0]);
+  const [todayIso] = useState(() => getLocalTodayIso());
 
   const fileInputRef = useRef(null);
   const previewUrlRef = useRef('');
