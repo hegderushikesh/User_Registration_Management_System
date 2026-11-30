@@ -16,6 +16,12 @@ function Navbar() {
             Home
           </NavLink>
           <NavLink
+            to="/register"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            Register User
+          </NavLink>
+          <NavLink
             to="/users"
             className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
           >
