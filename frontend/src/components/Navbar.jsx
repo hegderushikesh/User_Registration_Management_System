@@ -4,16 +4,15 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <NavLink to="/" className="navbar-brand">
-          URMS
+        <NavLink to="/users" className="navbar-brand">
+          User Registry
         </NavLink>
         <nav className="navbar-links" aria-label="Main navigation">
           <NavLink
-            to="/"
-            end
+            to="/users"
             className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
           >
-            Home
+            Dashboard
           </NavLink>
           <NavLink
             to="/register"
@@ -21,12 +20,7 @@ function Navbar() {
           >
             Register User
           </NavLink>
-          <NavLink
-            to="/users"
-            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-          >
-            Dashboard
-          </NavLink>
+
         </nav>
       </div>
     </header>

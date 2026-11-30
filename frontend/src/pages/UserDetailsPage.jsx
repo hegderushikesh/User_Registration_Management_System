@@ -47,24 +47,35 @@ function UserDetailsPage() {
   return (
     <PageContainer
       title="User Profile Details"
-      subtitle="Complete account and profile information retrieved from the backend."
+      subtitle="Account and profile record retrieved from the directory."
+      actions={
+        <Link to="/users" className="btn btn-secondary">
+          Back to Dashboard
+        </Link>
+      }
     >
-      <div className="card">
+      <div className="panel">
         {loading ? (
-          <p className="muted-text" role="status">
-            Loading user details...
-          </p>
+          <div className="panel-body">
+            <p className="muted-text" role="status">
+              Loading user details...
+            </p>
+          </div>
         ) : error ? (
-          <div className="alert-error" role="alert">
-            <p style={{ margin: '0 0 0.75rem' }}>{error}</p>
-            <Link to="/users" className="btn btn-secondary btn-sm">
-              Back to Dashboard
-            </Link>
+          <div className="panel-body">
+            <div className="alert-error" role="alert">
+              <p style={{ margin: '0 0 0.75rem' }}>{error}</p>
+              <Link to="/users" className="btn btn-secondary btn-sm">
+                Back to Dashboard
+              </Link>
+            </div>
           </div>
         ) : (
           <>
-            <UserDetailsView user={user} />
-            <div className="form-actions" style={{ marginTop: '1.5rem' }}>
+            <div className="panel-body">
+              <UserDetailsView user={user} />
+            </div>
+            <div className="form-actions">
               <Link to="/users" className="btn btn-secondary">
                 Back to Dashboard
               </Link>

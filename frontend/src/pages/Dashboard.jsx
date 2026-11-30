@@ -241,22 +241,14 @@ function Dashboard() {
 
   return (
     <PageContainer
-      title="User Management Dashboard"
-      subtitle="View, search, filter, update, activate/deactivate, and manage registered users."
-    >
-      <div className="dashboard-toolbar">
-        <SearchFilter
-          searchTerm={searchTerm}
-          statusFilter={statusFilter}
-          onSearchChange={handleSearchChange}
-          onStatusChange={handleStatusFilterChange}
-          onClearFilters={handleClearFilters}
-        />
+      title="User Directory"
+      subtitle="Manage registered accounts, profile records, and account statuses."
+      actions={
         <Link to="/register" className="btn btn-primary">
-          + Register User
+          Register User
         </Link>
-      </div>
-
+      }
+    >
       {notification && (
         <div
           className={`notification ${
@@ -291,12 +283,18 @@ function Dashboard() {
         </div>
       )}
 
-      <div className="card dashboard-card">
-        <div className="card-header">
-          <h2>
-            Registered Users{' '}
-            <span className="count-pill">{pagination.total}</span>
-          </h2>
+      <div className="panel">
+        <div className="panel-toolbar">
+          <SearchFilter
+            searchTerm={searchTerm}
+            statusFilter={statusFilter}
+            onSearchChange={handleSearchChange}
+            onStatusChange={handleStatusFilterChange}
+            onClearFilters={handleClearFilters}
+          />
+          <span className="toolbar-meta">
+            {pagination.total} {pagination.total === 1 ? 'user' : 'users'}
+          </span>
         </div>
 
         {loading ? (
@@ -306,12 +304,12 @@ function Dashboard() {
         ) : users.length === 0 ? (
           <div className="state-box">
             <p className="empty-title">
-              {hasFilters ? 'No matching users found' : 'No registered users yet'}
+              {hasFilters ? 'No matching users found' : 'No registered users'}
             </p>
             <p className="muted-text">
               {hasFilters
-                ? 'Try adjusting your search query or status filter.'
-                : 'Get started by registering the first user.'}
+                ? 'Adjust your search query or status filter to view results.'
+                : 'Add a new user record to populate the directory.'}
             </p>
             <div className="state-actions">
               {hasFilters ? (
@@ -324,7 +322,7 @@ function Dashboard() {
                 </button>
               ) : (
                 <Link to="/register" className="btn btn-primary">
-                  Register New User
+                  Register User
                 </Link>
               )}
             </div>

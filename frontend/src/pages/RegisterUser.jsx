@@ -113,32 +113,42 @@ function RegisterUser() {
 
 return (
   <PageContainer
-    title={isEditMode ? 'Edit User' : 'Register New User'}
+    title={isEditMode ? 'Edit User' : 'Register User'}
     subtitle={
       isEditMode
-        ? 'Update user profile details. Leave password blank to keep the existing password.'
-        : 'Complete the form below to register a new user account.'
+        ? 'Modify account information and profile details.'
+        : 'Create a new user account in the directory.'
+    }
+    actions={
+      <Link to="/users" className="btn btn-secondary">
+        Back to Dashboard
+      </Link>
     }
   >
-    <div className="card">
-      {notification && (
-        <div
-          className={`notification ${notification.type === 'success' ? 'alert-success' : 'alert-error'
-            }`}
-          role={notification.type === 'success' ? 'status' : 'alert'}
-        >
-          <span>{notification.message}</span>
-        </div>
-      )}
+    {notification && (
+      <div
+        className={`notification ${
+          notification.type === 'success' ? 'alert-success' : 'alert-error'
+        }`}
+        role={notification.type === 'success' ? 'status' : 'alert'}
+      >
+        <span>{notification.message}</span>
+      </div>
+    )}
 
+    <div className="panel">
       {loadingUser ? (
-        <p className="muted-text">Loading user details...</p>
+        <div className="panel-body">
+          <p className="muted-text">Loading user details...</p>
+        </div>
       ) : loadError ? (
-        <div className="alert-error" role="alert">
-          <p style={{ margin: '0 0 0.75rem' }}>{loadError}</p>
-          <Link to="/users" className="btn btn-secondary btn-sm">
-            Back to Users
-          </Link>
+        <div className="panel-body">
+          <div className="alert-error" role="alert">
+            <p style={{ margin: '0 0 0.75rem' }}>{loadError}</p>
+            <Link to="/users" className="btn btn-secondary btn-sm">
+              Back to Dashboard
+            </Link>
+          </div>
         </div>
       ) : (
         <UserForm

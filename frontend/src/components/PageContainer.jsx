@@ -1,10 +1,13 @@
-function PageContainer({ title, subtitle, children }) {
+function PageContainer({ title, subtitle, actions = null, children }) {
   return (
     <section className="page-container">
-      {(title || subtitle) && (
+      {(title || subtitle || actions) && (
         <header className="page-header">
-          {title && <h1>{title}</h1>}
-          {subtitle && <p className="page-subtitle">{subtitle}</p>}
+          <div className="page-header-text">
+            {title && <h1>{title}</h1>}
+            {subtitle && <p className="page-subtitle">{subtitle}</p>}
+          </div>
+          {actions && <div className="page-header-actions">{actions}</div>}
         </header>
       )}
       <div className="page-content">{children}</div>

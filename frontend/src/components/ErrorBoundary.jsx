@@ -20,12 +20,20 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="card error-card" role="alert">
-          <h2>Something went wrong</h2>
-          <p>{this.state.errorMessage}</p>
-          <button type="button" className="btn btn-primary" onClick={this.handleReset}>
-            Try Again
-          </button>
+        <div className="main-content">
+          <div className="panel" role="alert">
+            <div className="panel-header">
+              <h2>Application Error</h2>
+            </div>
+            <div className="panel-body">
+              <p className="muted-text">{this.state.errorMessage}</p>
+            </div>
+            <div className="panel-footer">
+              <button type="button" className="btn btn-primary" onClick={this.handleReset}>
+                Try Again
+              </button>
+            </div>
+          </div>
         </div>
       );
     }
